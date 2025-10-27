@@ -12,28 +12,28 @@ pipeline {
         stage('Build') {
             steps {
                 echo 'Compiling Java file...'
-                sh 'javac HelloWorld.java'
+                bat 'javac HelloWorld.java'
             }
         }
 
         stage('Run') {
             steps {
-                echo 'Running Java Program...'
-                sh 'java HelloWorld'
+                echo 'Running Java program...'
+                bat 'java HelloWorld'
             }
         }
 
         stage('Dockerize') {
             steps {
                 echo 'Building Docker image...'
-                sh 'docker build -t hello-java-app .'
+                bat 'docker build -t hello-world-java .'
             }
         }
     }
 
     post {
         success {
-            echo '✅ Pipeline completed successfully!'
+            echo '✅ Pipeline executed successfully!'
         }
         failure {
             echo '❌ Pipeline failed!'
